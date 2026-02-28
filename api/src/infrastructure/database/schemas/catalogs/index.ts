@@ -1,0 +1,45 @@
+// Schema exports
+export { DeficiencyChapterCatalogSchema, DeficiencyChapterCatalogSchemaDefinition } from './deficiency-chapter-catalog.schema';
+export { SeverityGradeCatalogSchema, SeverityGradeCatalogSchemaDefinition } from './severity-grade-catalog.schema';
+export { OccupationalRoleClassCatalogSchema, OccupationalRoleClassCatalogSchemaDefinition } from './occupational-role-class-catalog.schema';
+export { DepartmentCatalogSchema, DepartmentCatalogSchemaDefinition } from './department-catalog.schema';
+export { CityCatalogSchema, CityCatalogSchemaDefinition } from './city-catalog.schema';
+export { EpsCatalogSchema, EpsCatalogSchemaDefinition } from './eps-catalog.schema';
+export { AfpCatalogSchema, AfpCatalogSchemaDefinition } from './afp-catalog.schema';
+export { ArlCatalogSchema, ArlCatalogSchemaDefinition } from './arl-catalog.schema';
+export { Cie10CatalogSchema, Cie10CatalogSchemaDefinition } from './cie10-catalog.schema';
+export { SystemConfigCatalogSchema, SystemConfigCatalogSchemaDefinition } from './system-config-catalog.schema';
+export { OtherOccupationalAreaItemCatalogSchema, OtherOccupationalAreaItemCatalogSchemaDefinition } from './other-occupational-area-item-catalog.schema';
+export { OtherOccupationalAreaCatalogSchema, OtherOccupationalAreaCatalogSchemaDefinition } from './other-occupational-area-catalog.schema';
+export { ContingencyOriginCatalogSchema, ContingencyOriginCatalogSchemaDefinition } from './contingency-origin-catalog.schema';
+export { BiologicalGenderCatalogSchema, BiologicalGenderCatalogSchemaDefinition } from './biological-gender-catalog.schema';
+export { MaritalStatusCatalogSchema, MaritalStatusCatalogSchemaDefinition } from './marital-status-catalog.schema';
+export { DocumentTypeCatalogSchema, DocumentTypeCatalogSchemaDefinition } from './document-type-catalog.schema';
+export { AffiliationTypeCatalogSchema, AffiliationTypeCatalogSchemaDefinition } from './affiliation-type-catalog.schema';
+export { EducationLevelCatalogSchema, EducationLevelCatalogSchemaDefinition } from './education-level-catalog.schema';
+export { QualificationReasonCatalogSchema, QualificationReasonCatalogSchemaDefinition } from './qualification-reason-catalog.schema';
+export { DictamenTypeCatalogSchema, DictamenTypeCatalogSchemaDefinition } from './dictamen-type-catalog.schema';
+export { DictamenStatusCatalogSchema, DictamenStatusCatalogSchemaDefinition } from './dictamen-status-catalog.schema';
+
+// Document type exports
+export { DeficiencyChapterCatalogDocument } from './deficiency-chapter-catalog-document.type';
+export { SeverityGradeCatalogDocument } from './severity-grade-catalog-document.type';
+export { OccupationalRoleClassCatalogDocument } from './occupational-role-class-catalog-document.type';
+export { DepartmentCatalogDocument } from './department-catalog-document.type';
+export { CityCatalogDocument } from './city-catalog-document.type';
+export { EpsCatalogDocument } from './eps-catalog-document.type';
+export { AfpCatalogDocument } from './afp-catalog-document.type';
+export { ArlCatalogDocument } from './arl-catalog-document.type';
+export { Cie10CatalogDocument } from './cie10-catalog-document.type';
+export { SystemConfigCatalogDocument } from './system-config-catalog-document.type';
+export { OtherOccupationalAreaItemCatalogDocument } from './other-occupational-area-item-catalog-document.type';
+export { OtherOccupationalAreaCatalogDocument } from './other-occupational-area-catalog-document.type';
+export { ContingencyOriginCatalogDocument } from './contingency-origin-catalog-document.type';
+export { BiologicalGenderCatalogDocument } from './biological-gender-catalog-document.type';
+export { MaritalStatusCatalogDocument } from './marital-status-catalog-document.type';
+export { DocumentTypeCatalogDocument } from './document-type-catalog-document.type';
+export { AffiliationTypeCatalogDocument } from './affiliation-type-catalog-document.type';
+export { EducationLevelCatalogDocument } from './education-level-catalog-document.type';
+export { QualificationReasonCatalogDocument } from './qualification-reason-catalog-document.type';
+export { DictamenTypeCatalogDocument } from './dictamen-type-catalog-document.type';
+export { DictamenStatusCatalogDocument } from './dictamen-status-catalog-document.type';

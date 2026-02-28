@@ -1,0 +1,125 @@
+@if (loading()) {
+  <div class="loading-container">
+    <div class="spinner"></div>
+    <p>Cargando dictamen...</p>
+  </div>
+} @else if (error()) {
+  <div class="error-container">
+    <div class="error-icon">!</div>
+    <p>{{ error() }}</p>
+    <button class="btn btn-secondary" (click)="goBack()">Volver</button>
+  </div>
+} @else if (dictamen()) {
+  <div class="detail-container">
+    <header class="detail-header">
+      <div class="header-left">
+        <button class="btn-back" (click)="goBack()">
+          ← Volver
+        </button>
+        <h1 class="detail-title">Dictamen {{ dictamen()!.id }}</h1>
+        <span class="status-badge" [class]="getStatusClass(dictamen()!.status)">
+          {{ getStatusLabel(dictamen()!.status) }}
+        </span>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline" (click)="exportPdf()">
+          Exportar PDF
+        </button>
+        <button class="btn btn-primary" (click)="goToEdit()">
+          Editar
+        </button>
+      </div>
+    </header>
+
+    <div class="detail-content">
+      <div class="pcl-summary-card">
+        <div class="pcl-main">
+          <span class="pcl-label">Pérdida de Capacidad Laboral</span>
+          <span class="pcl-value">{{ dictamen()!.summary?.pcl || 0 }}%</span>
+        </div>
+        <div class="pcl-breakdown">
+          <div class="breakdown-item">
+            <span class="item-label">Deficiencias</span>
+            <span class="item-value">{{ dictamen()!.summary?.deficiencyTotal || 0 }}%</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="item-label">Rol Ocupacional</span>
+            <span class="item-value">{{ dictamen()!.summary?.roleOccupationalTotal || 0 }}%</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="detail-section">
+        <h2 class="section-title">Información General</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Tipo de Dictamen</span>
+            <span class="info-value">{{ dictamen()!.dictamenType }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Motivo de Calificación</span>
+            <span class="info-value">{{ dictamen()!.qualificationReason }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Fecha de Creación</span>
+            <span class="info-value">{{ dictamen()!.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Origen</span>
+            <span class="info-value">{{ dictamen()!.summary?.origin || 'N/A' }}</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2 class="section-title">Paciente</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Nombre Completo</span>
+            <span class="info-value">
+              {{ dictamen()!.patient?.firstName }} {{ dictamen()!.patient?.lastName }}
+            </span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Documento</span>
+            <span class="info-value">
+              {{ dictamen()!.patient?.documentType }} {{ dictamen()!.patient?.documentNumber }}
+            </span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Fecha de Nacimiento</span>
+            <span class="info-value">{{ dictamen()!.patient?.birthDate | date:'dd/MM/yyyy' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Género</span>
+            <span class="info-value">{{ dictamen()!.patient?.gender }}</span>
+          </div>
+        </div>
+      </section>
+
+      @if (dictamen()!.diagnoses?.length) {
+        <section class="detail-section">
+          <h2 class="section-title">Diagnósticos</h2>
+          <div class="diagnoses-list">
+            @for (diagnosis of dictamen()!.diagnoses; track diagnosis.cie10Code) {
+              <div class="diagnosis-card" [class.principal]="diagnosis.isPrincipal">
+                <div class="diagnosis-code">{{ diagnosis.cie10Code }}</div>
+                <div class="diagnosis-desc">{{ diagnosis.description }}</div>
+                @if (diagnosis.isPrincipal) {
+                  <span class="principal-badge">Principal</span>
+                }
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+      @if (dictamen()!.summary?.conclusions) {
+        <section class="detail-section">
+          <h2 class="section-title">Conclusiones</h2>
+          <p class="conclusion-text">{{ dictamen()!.summary!.conclusions }}</p>
+        </section>
+      }
+    </div>
+  </div>
+}

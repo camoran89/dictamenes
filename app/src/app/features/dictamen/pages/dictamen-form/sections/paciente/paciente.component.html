@@ -1,0 +1,201 @@
+<form [formGroup]="form" class="section-form">
+  <h3 class="form-section-title">Identificación</h3>
+  
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="firstName" class="form-label required">Primer Nombre</label>
+      <input 
+        type="text" 
+        id="firstName" 
+        formControlName="firstName"
+        class="form-control"
+        placeholder="Primer nombre">
+      @if (form.get('firstName')?.invalid && form.get('firstName')?.touched) {
+        <span class="form-error">El primer nombre es requerido</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="secondName" class="form-label">Segundo Nombre</label>
+      <input 
+        type="text" 
+        id="secondName" 
+        formControlName="secondName"
+        class="form-control"
+        placeholder="Segundo nombre (opcional)">
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="firstLastName" class="form-label required">Primer Apellido</label>
+      <input 
+        type="text" 
+        id="firstLastName" 
+        formControlName="firstLastName"
+        class="form-control"
+        placeholder="Primer apellido">
+      @if (form.get('firstLastName')?.invalid && form.get('firstLastName')?.touched) {
+        <span class="form-error">El primer apellido es requerido</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="secondLastName" class="form-label">Segundo Apellido</label>
+      <input 
+        type="text" 
+        id="secondLastName" 
+        formControlName="secondLastName"
+        class="form-control"
+        placeholder="Segundo apellido (opcional)">
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="documentType" class="form-label required">Tipo de Documento</label>
+      <select id="documentType" formControlName="documentType" class="form-control">
+        <option value="">Seleccione</option>
+        @for (type of documentTypes(); track type.code) {
+          <option [value]="type.code">{{ type.abbreviation }} - {{ type.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="documentNumber" class="form-label required">Número de Documento</label>
+      <input 
+        type="text" 
+        id="documentNumber" 
+        formControlName="documentNumber"
+        class="form-control"
+        placeholder="Número de documento">
+    </div>
+  </div>
+
+  <h3 class="form-section-title">Datos Demográficos</h3>
+
+  <div class="form-row three-cols">
+    <div class="form-group">
+      <label for="birthDate" class="form-label required">Fecha de Nacimiento</label>
+      <input 
+        type="date" 
+        id="birthDate" 
+        formControlName="birthDate"
+        class="form-control">
+      @if (calculatedAge() !== null) {
+        <span class="form-hint age-display">
+          Edad: <strong>{{ calculatedAge() }} años</strong>
+        </span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="biologicalGender" class="form-label required">Sexo Biológico</label>
+      <select id="biologicalGender" formControlName="biologicalGender" class="form-control">
+        <option value="">Seleccione</option>
+        @for (gender of genders(); track gender.code) {
+          <option [value]="gender.code">{{ gender.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="maritalStatus" class="form-label">Estado Civil</label>
+      <select id="maritalStatus" formControlName="maritalStatus" class="form-control">
+        <option value="">Seleccione</option>
+        @for (status of maritalStatuses(); track status.code) {
+          <option [value]="status.code">{{ status.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="educationLevel" class="form-label">Nivel Educativo</label>
+      <select id="educationLevel" formControlName="educationLevel" class="form-control">
+        <option value="">Seleccione</option>
+        @for (level of educationLevels(); track level.code) {
+          <option [value]="level.code">{{ level.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="occupation" class="form-label">Ocupación</label>
+      <input 
+        type="text" 
+        id="occupation" 
+        formControlName="occupation"
+        class="form-control"
+        placeholder="Ocupación actual o última">
+    </div>
+  </div>
+
+  <h3 class="form-section-title">Datos de Contacto</h3>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="address" class="form-label">Dirección de Residencia</label>
+      <input 
+        type="text" 
+        id="address" 
+        formControlName="address"
+        class="form-control"
+        placeholder="Dirección completa">
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="departmentCode" class="form-label">Departamento</label>
+      <select 
+        id="departmentCode" 
+        formControlName="departmentCode" 
+        class="form-control"
+        (change)="onDepartmentChange()">
+        <option value="">Seleccione departamento</option>
+        @for (dept of departments(); track dept.code) {
+          <option [value]="dept.code">{{ dept.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="cityCode" class="form-label">Ciudad/Municipio</label>
+      <select 
+        id="cityCode" 
+        formControlName="cityCode" 
+        class="form-control"
+        [attr.disabled]="cities().length === 0 ? true : null">
+        <option value="">Seleccione ciudad</option>
+        @for (city of cities(); track city.code) {
+          <option [value]="city.code">{{ city.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="phone" class="form-label">Teléfono</label>
+      <input 
+        type="tel" 
+        id="phone" 
+        formControlName="phone"
+        class="form-control"
+        placeholder="Número de contacto">
+    </div>
+
+    <div class="form-group">
+      <label for="email" class="form-label">Correo Electrónico</label>
+      <input 
+        type="email" 
+        id="email" 
+        formControlName="email"
+        class="form-control"
+        placeholder="correo@ejemplo.com">
+    </div>
+  </div>
+</form>

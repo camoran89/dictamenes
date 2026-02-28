@@ -1,0 +1,96 @@
+<form [formGroup]="form" class="section-form">
+  <div class="info-card">
+    <div class="info-icon">📋</div>
+    <div class="info-content">
+      <h4>Información de Afiliación al Sistema de Seguridad Social</h4>
+      <p>
+        Registre la información de afiliación del paciente al momento de la estructuración 
+        de la pérdida de capacidad laboral.
+      </p>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="affiliationType" class="form-label required">
+        Tipo de Afiliación
+      </label>
+      <select 
+        id="affiliationType" 
+        formControlName="affiliationType"
+        class="form-control">
+        <option value="">Seleccione el tipo de afiliación</option>
+        @for (type of affiliationTypes(); track type.code) {
+          <option [value]="type.code">{{ type.name }}</option>
+        }
+      </select>
+      @if (form.get('affiliationType')?.invalid && form.get('affiliationType')?.touched) {
+        <span class="form-error">El tipo de afiliación es requerido</span>
+      }
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="epsCode" class="form-label">
+        EPS (Entidad Promotora de Salud)
+      </label>
+      <select 
+        id="epsCode" 
+        formControlName="epsCode"
+        class="form-control">
+        <option value="">Seleccione la EPS</option>
+        @for (eps of epsList(); track eps.code) {
+          <option [value]="eps.code">{{ eps.name }}</option>
+        }
+      </select>
+      <span class="form-hint">Entidad a la que está afiliado en salud</span>
+    </div>
+
+    <div class="form-group">
+      <label for="afpCode" class="form-label">
+        AFP (Fondo de Pensiones)
+      </label>
+      <select 
+        id="afpCode" 
+        formControlName="afpCode"
+        class="form-control">
+        <option value="">Seleccione el Fondo de Pensiones</option>
+        @for (afp of afpList(); track afp.code) {
+          <option [value]="afp.code">{{ afp.name }}</option>
+        }
+      </select>
+      <span class="form-hint">Administradora de Fondo de Pensiones</span>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="arlCode" class="form-label">
+        ARL (Administradora de Riesgos Laborales)
+      </label>
+      <select 
+        id="arlCode" 
+        formControlName="arlCode"
+        class="form-control">
+        <option value="">Seleccione la ARL</option>
+        @for (arl of arlList(); track arl.code) {
+          <option [value]="arl.code">{{ arl.name }}</option>
+        }
+      </select>
+      <span class="form-hint">Solo aplica para contingencias de origen laboral</span>
+    </div>
+
+    <div class="form-group">
+      <label for="affiliationDate" class="form-label">
+        Fecha de Afiliación
+      </label>
+      <input 
+        type="date" 
+        id="affiliationDate" 
+        formControlName="affiliationDate"
+        class="form-control">
+      <span class="form-hint">Fecha de inicio de afiliación al sistema</span>
+    </div>
+  </div>
+</form>

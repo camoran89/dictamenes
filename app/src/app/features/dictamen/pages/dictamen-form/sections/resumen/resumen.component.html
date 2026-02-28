@@ -1,0 +1,106 @@
+<form [formGroup]="form" class="section-form">
+  <h3 class="form-section-title">Resumen de Calificación</h3>
+
+  <div class="pcl-summary">
+    <div class="pcl-card main">
+      <div class="pcl-header">
+        <span class="pcl-label">Pérdida de Capacidad Laboral (PCL)</span>
+        <span class="pcl-value">{{ calculatePCL() }}%</span>
+      </div>
+      <div class="pcl-classification" [class]="getClassificationClass()">
+        {{ getClassification() }}
+      </div>
+      <div class="pcl-formula">
+        <span>Deficiencias ({{ form.get('deficiencyTotal')?.value }}%)</span>
+        <span>+</span>
+        <span>Rol Ocupacional ({{ form.get('roleOccupationalTotal')?.value }}%)</span>
+        <span>=</span>
+        <span class="result">{{ calculatePCL() }}%</span>
+      </div>
+    </div>
+
+    <div class="pcl-breakdown">
+      <div class="breakdown-item">
+        <div class="breakdown-label">Deficiencias</div>
+        <div class="breakdown-value">{{ form.get('deficiencyTotal')?.value }}%</div>
+        <div class="breakdown-bar">
+          <div class="bar-fill deficiency" [style.width.%]="form.get('deficiencyTotal')?.value"></div>
+        </div>
+      </div>
+      <div class="breakdown-item">
+        <div class="breakdown-label">Rol Ocupacional</div>
+        <div class="breakdown-value">{{ form.get('roleOccupationalTotal')?.value }}%</div>
+        <div class="breakdown-bar role">
+          <div class="bar-fill role" [style.width.%]="(form.get('roleOccupationalTotal')?.value / 15) * 100"></div>
+        </div>
+        <span class="max-label">máx. 15%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="conclusions" class="form-label">Conclusiones *</label>
+      <textarea 
+        id="conclusions" 
+        formControlName="conclusions"
+        class="form-control textarea"
+        rows="4"
+        placeholder="Conclusiones del dictamen médico"></textarea>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="observations" class="form-label">Observaciones</label>
+      <textarea 
+        id="observations" 
+        formControlName="observations"
+        class="form-control textarea"
+        rows="3"
+        placeholder="Observaciones adicionales"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="recommendations" class="form-label">Recomendaciones</label>
+      <textarea 
+        id="recommendations" 
+        formControlName="recommendations"
+        class="form-control textarea"
+        rows="3"
+        placeholder="Recomendaciones médicas"></textarea>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="notificationDate" class="form-label">Fecha de Notificación</label>
+      <input 
+        type="date" 
+        id="notificationDate" 
+        formControlName="notificationDate"
+        class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label for="appealDeadline" class="form-label">Fecha Límite de Apelación</label>
+      <input 
+        type="date" 
+        id="appealDeadline" 
+        formControlName="appealDeadline"
+        class="form-control">
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-secondary" (click)="saveDraft()">
+      Guardar Borrador
+    </button>
+    <button type="button" class="btn btn-outline" (click)="exportPdf()">
+      Exportar PDF
+    </button>
+    <button type="button" class="btn btn-primary" (click)="submit()">
+      Finalizar Dictamen
+    </button>
+  </div>
+</form>

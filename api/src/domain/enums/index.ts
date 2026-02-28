@@ -1,0 +1,14 @@
+export { DictamenType } from './dictamen-type.enum';
+export { DictamenStatus } from './dictamen-status.enum';
+export { DictamenStage } from './dictamen-stage.enum';
+export { ContingencyOrigin } from './contingency-origin.enum';
+export { BiologicalGender } from './biological-gender.enum';
+export { MaritalStatus } from './marital-status.enum';
+export { DocumentType } from './document-type.enum';
+export { AffiliationType } from './affiliation-type.enum';
+export { EducationLevel } from './education-level.enum';
+export { DeficiencyChapter } from './deficiency-chapter.enum';
+export { SeverityGrade } from './severity-grade.enum';
+export { OccupationalRoleClass } from './occupational-role-class.enum';
+export { QualificationReason } from './qualification-reason.enum';
+export { OtherOccupationalArea } from './other-occupational-area.enum';

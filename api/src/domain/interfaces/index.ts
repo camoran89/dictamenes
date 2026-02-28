@@ -1,0 +1,16 @@
+export { IAddress } from './address.interface';
+export { IIdentityDocument } from './identity-document.interface';
+export { IReceiverData } from './receiver-data.interface';
+export { IPatientData } from './patient-data.interface';
+export { IAffiliationData } from './affiliation-data.interface';
+export { IPathology } from './pathology.interface';
+export { ISpecialistConcept } from './specialist-concept.interface';
+export { IParaclinicalResult } from './paraclinical-result.interface';
+export { IDeficiency } from './deficiency.interface';
+export { IAdultOccupationalRole } from './adult-occupational-role.interface';
+export { IChildOccupationalRole } from './child-occupational-role.interface';
+export { IElderlyOccupationalRole } from './elderly-occupational-role.interface';
+export { IOtherOccupationalAreaValue } from './other-occupational-area-value.interface';
+export { IDictamenResults } from './dictamen-results.interface';
+export { ISignature } from './signature.interface';
+export * from './catalog';

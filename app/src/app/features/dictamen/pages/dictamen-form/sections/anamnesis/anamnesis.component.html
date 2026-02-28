@@ -1,0 +1,113 @@
+<form [formGroup]="form" class="section-form">
+  <div class="form-row">
+    <div class="form-group">
+      <label for="chiefComplaint" class="form-label">
+        Motivo de Consulta
+      </label>
+      <textarea 
+        id="chiefComplaint" 
+        formControlName="chiefComplaint"
+        class="form-control textarea"
+        rows="3"
+        placeholder="Describa el motivo principal de la consulta"></textarea>
+      <span class="form-hint">
+        Razón principal por la que el paciente solicita la calificación
+      </span>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="presentIllness" class="form-label">
+        Enfermedad Actual
+      </label>
+      <textarea 
+        id="presentIllness" 
+        formControlName="presentIllness"
+        class="form-control textarea"
+        rows="4"
+        placeholder="Describa la evolución y características de la enfermedad actual"></textarea>
+      <span class="form-hint">
+        Historia cronológica de la enfermedad o condición actual
+      </span>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="pastMedicalHistory" class="form-label">
+        Antecedentes Médicos
+      </label>
+      <textarea 
+        id="pastMedicalHistory" 
+        formControlName="pastMedicalHistory"
+        class="form-control textarea"
+        rows="4"
+        placeholder="Enfermedades previas, hospitalizaciones, tratamientos"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="surgicalHistory" class="form-label">
+        Antecedentes Quirúrgicos
+      </label>
+      <textarea 
+        id="surgicalHistory" 
+        formControlName="surgicalHistory"
+        class="form-control textarea"
+        rows="4"
+        placeholder="Cirugías previas, fechas y resultados"></textarea>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="familyHistory" class="form-label">
+        Antecedentes Familiares
+      </label>
+      <textarea 
+        id="familyHistory" 
+        formControlName="familyHistory"
+        class="form-control textarea"
+        rows="3"
+        placeholder="Enfermedades hereditarias o familiares relevantes"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="socialHistory" class="form-label">
+        Antecedentes Sociales y Ocupacionales
+      </label>
+      <textarea 
+        id="socialHistory" 
+        formControlName="socialHistory"
+        class="form-control textarea"
+        rows="3"
+        placeholder="Historia laboral, exposiciones, hábitos"></textarea>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="medications" class="form-label">
+        Medicamentos Actuales
+      </label>
+      <textarea 
+        id="medications" 
+        formControlName="medications"
+        class="form-control textarea"
+        rows="3"
+        placeholder="Medicamentos que actualmente consume el paciente"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="allergies" class="form-label">
+        Alergias
+      </label>
+      <textarea 
+        id="allergies" 
+        formControlName="allergies"
+        class="form-control textarea"
+        rows="3"
+        placeholder="Alergias conocidas a medicamentos u otras sustancias"></textarea>
+    </div>
+  </div>
+</form>

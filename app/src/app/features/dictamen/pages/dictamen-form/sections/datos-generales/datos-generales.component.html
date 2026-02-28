@@ -1,0 +1,91 @@
+<form [formGroup]="form" class="section-form">
+  <div class="form-row">
+    <div class="form-group">
+      <label for="dictamenType" class="form-label required">
+        Tipo de Dictamen
+      </label>
+      <select 
+        id="dictamenType" 
+        formControlName="dictamenType"
+        class="form-control"
+        (change)="onDictamenTypeChange()">
+        <option value="">Seleccione el tipo de dictamen</option>
+        @for (type of dictamenTypes(); track type.code) {
+          <option [value]="type.code">
+            {{ type.name }} ({{ type.minAge }}-{{ type.maxAge }} años)
+          </option>
+        }
+      </select>
+      @if (form.get('dictamenType')?.invalid && form.get('dictamenType')?.touched) {
+        <span class="form-error">El tipo de dictamen es requerido</span>
+      }
+      <span class="form-hint">
+        Seleccione según la edad del paciente al momento de la estructuración
+      </span>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="qualificationReason" class="form-label required">
+        Razón de Calificación
+      </label>
+      <select 
+        id="qualificationReason" 
+        formControlName="qualificationReason"
+        class="form-control">
+        <option value="">Seleccione la razón de calificación</option>
+        @for (reason of qualificationReasons(); track reason.code) {
+          <option [value]="reason.code">{{ reason.name }}</option>
+        }
+      </select>
+      @if (form.get('qualificationReason')?.invalid && form.get('qualificationReason')?.touched) {
+        <span class="form-error">La razón de calificación es requerida</span>
+      }
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="receptionDate" class="form-label required">
+        Fecha de Recepción
+      </label>
+      <input 
+        type="date" 
+        id="receptionDate" 
+        formControlName="receptionDate"
+        class="form-control">
+      @if (form.get('receptionDate')?.invalid && form.get('receptionDate')?.touched) {
+        <span class="form-error">La fecha de recepción es requerida</span>
+      }
+      <span class="form-hint">
+        Fecha en que se recibió la solicitud de calificación
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="evaluationDate" class="form-label">
+        Fecha de Evaluación
+      </label>
+      <input 
+        type="date" 
+        id="evaluationDate" 
+        formControlName="evaluationDate"
+        class="form-control">
+      <span class="form-hint">
+        Fecha en que se realizó la evaluación médica
+      </span>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-icon">ℹ️</div>
+    <div class="info-content">
+      <h4>Decreto 1507 de 2014</h4>
+      <p>
+        Este dictamen se emite conforme al Manual Único para la Calificación de la 
+        Pérdida de Capacidad Laboral y Ocupacional, establecido en el Decreto 1507 de 2014.
+      </p>
+    </div>
+  </div>
+</form>

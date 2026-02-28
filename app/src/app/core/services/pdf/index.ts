@@ -1,0 +1,16 @@
+export { IPdfConfig } from './pdf-config.interface';
+export { IPdfParagraph } from './pdf-paragraph.interface';
+export { IPdfTable } from './pdf-table.interface';
+export { IPdfList } from './pdf-list.interface';
+export { IPdfKeyValue } from './pdf-key-value.interface';
+export { IPdfContent } from './pdf-content.type';
+export { IPdfSection } from './pdf-section.interface';
+export { renderContent } from './render-content';
+export { renderParagraph } from './render-paragraph';
+export { renderTable } from './render-table';
+export { renderList } from './render-list';
+export { renderKeyValue } from './render-key-value';
+export { addHeader } from './add-header';
+export { addFooter } from './add-footer';
+export { loadJsPdf } from './load-jspdf.helper';
+export { buildSectionsFromDictamen } from './build-sections.helper';

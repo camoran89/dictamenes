@@ -1,0 +1,16 @@
+export { ReceiverDataDto } from './receiver-data.dto';
+export { PatientDataDto } from './patient-data.dto';
+export { AffiliationDataDto } from './affiliation-data.dto';
+export { PathologyDto } from './pathology.dto';
+export { SpecialistConceptDto } from './specialist-concept.dto';
+export { ParaclinicalResultDto } from './paraclinical-result.dto';
+export { DeficiencyDto } from './deficiency.dto';
+export { AdultOccupationalRoleDto } from './adult-occupational-role.dto';
+export { ChildOccupationalRoleDto } from './child-occupational-role.dto';
+export { ElderlyOccupationalRoleDto } from './elderly-occupational-role.dto';
+export { OtherOccupationalAreaValueDto } from './other-occupational-area-value.dto';
+export { DictamenResultsDto } from './dictamen-results.dto';
+export { SignatureDto } from './signature.dto';
+export { CreateDictamenDto } from './create-dictamen.dto';
+export { UpdateDictamenDto } from './update-dictamen.dto';
+export { DictamenResponseDto } from './dictamen-response.dto';

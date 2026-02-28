@@ -1,0 +1,82 @@
+<div class="dictamen-form">
+  <!-- Header -->
+  <header class="form-header">
+    <div class="header-left">
+      <a routerLink="/dictamenes" class="back-link">
+        ← Volver a la lista
+      </a>
+      <h1>Nuevo Dictamen de Calificación</h1>
+    </div>
+    <div class="header-right">
+      <div class="progress-indicator">
+        <span class="progress-text">Progreso: {{ getProgressPercentage() }}%</span>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="form-layout">
+    <!-- Sidebar de navegación -->
+    <aside class="form-sidebar">
+      <nav class="section-nav">
+        @for (section of sections(); track section.id; let i = $index) {
+          <button
+            type="button"
+            class="section-item"
+            [class.active]="currentSectionIndex() === i"
+            [class.completed]="section.completed"
+            (click)="navigateToSection(i)">
+            <span class="section-icon">{{ section.icon }}</span>
+            <span class="section-title">{{ section.title }}</span>
+            @if (section.completed) {
+              <span class="check-icon">✓</span>
+            }
+          </button>
+        }
+      </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="form-content">
+      <div class="section-header">
+        <span class="section-number">Sección {{ currentSectionIndex() + 1 }} de {{ sections().length }}</span>
+        <h2>{{ currentSection.icon }} {{ currentSection.title }}</h2>
+      </div>
+
+      <div class="section-body">
+        <router-outlet />
+      </div>
+
+      <footer class="section-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          [disabled]="isFirstSection"
+          (click)="goToPrevious()">
+          ← Anterior
+        </button>
+        
+        <div class="footer-actions">
+          <button type="button" class="btn btn-outline">
+            Guardar Borrador
+          </button>
+          
+          @if (isLastSection) {
+            <button type="button" class="btn btn-success">
+              Finalizar Dictamen
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="btn btn-primary"
+              (click)="goToNext()">
+              Siguiente →
+            </button>
+          }
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>

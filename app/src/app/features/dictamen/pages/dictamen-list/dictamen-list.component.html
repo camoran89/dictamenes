@@ -1,0 +1,99 @@
+<div class="dictamen-list">
+  <header class="list-header">
+    <h1>Dictámenes de Calificación</h1>
+    <a routerLink="nuevo" class="btn btn-primary">
+      <span class="icon">+</span>
+      Nuevo Dictamen
+    </a>
+  </header>
+
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Cargando dictámenes...</p>
+    </div>
+  } @else if (dictamenes().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <h2>No hay dictámenes</h2>
+      <p>Comience creando un nuevo dictamen de calificación de pérdida de capacidad laboral.</p>
+      <a routerLink="nuevo" class="btn btn-primary">Crear Primer Dictamen</a>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table class="dictamen-table">
+        <thead>
+          <tr>
+            <th>No. Dictamen</th>
+            <th>Tipo</th>
+            <th>Solicitante</th>
+            <th>Estado</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (dictamen of dictamenes(); track dictamen.id) {
+            <tr>
+              <td>
+                <a [routerLink]="[dictamen.id]" class="link">
+                  {{ dictamen.dictamenNumber }}
+                </a>
+              </td>
+              <td>
+                <span class="badge badge-type">{{ dictamen.dictamenType }}</span>
+              </td>
+              <td>{{ dictamen.applicantName }}</td>
+              <td>
+                <span class="badge" [class]="'badge-' + dictamen.status.toLowerCase()">
+                  {{ dictamen.status }}
+                </span>
+              </td>
+              <td>{{ dictamen.createdAt | date:'dd/MM/yyyy' }}</td>
+              <td class="actions">
+                <a [routerLink]="[dictamen.id]" class="btn-icon" title="Ver">
+                  👁️
+                </a>
+                <a [routerLink]="[dictamen.id, 'editar']" class="btn-icon" title="Editar">
+                  ✏️
+                </a>
+                <button 
+                  type="button" 
+                  class="btn-icon btn-danger" 
+                  title="Eliminar"
+                  (click)="deleteDictamen(dictamen.id)">
+                  🗑️
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <span class="pagination-info">
+        Mostrando {{ dictamenes().length }} de {{ total() }} dictámenes
+      </span>
+      <div class="pagination-controls">
+        <button 
+          type="button"
+          class="btn-page" 
+          [disabled]="currentPage() === 1"
+          (click)="goToPage(currentPage() - 1)">
+          ← Anterior
+        </button>
+        <span class="page-number">
+          Página {{ currentPage() }} de {{ totalPages() }}
+        </span>
+        <button 
+          type="button"
+          class="btn-page" 
+          [disabled]="currentPage() === totalPages()"
+          (click)="goToPage(currentPage() + 1)">
+          Siguiente →
+        </button>
+      </div>
+    </div>
+  }
+</div>

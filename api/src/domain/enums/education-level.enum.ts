@@ -1,0 +1,14 @@
+/**
+ * Nivel de escolaridad del paciente
+ */
+export enum EducationLevel {
+  NONE = 'NONE',
+  PRIMARY = 'PRIMARY',
+  SECONDARY = 'SECONDARY',
+  TECHNICAL = 'TECHNICAL',
+  TECHNOLOGICAL = 'TECHNOLOGICAL',
+  PROFESSIONAL = 'PROFESSIONAL',
+  SPECIALIZATION = 'SPECIALIZATION',
+  MASTER = 'MASTER',
+  DOCTORATE = 'DOCTORATE',
+}

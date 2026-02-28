@@ -1,0 +1,142 @@
+<form [formGroup]="form" class="section-form">
+  <div class="section-header">
+    <div>
+      <h3 class="form-section-title">Rol Ocupacional</h3>
+      <p class="section-subtitle">Minusvalía según Decreto 1507 de 2014 (máximo 15%)</p>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <span class="summary-label">Total Rol Ocupacional:</span>
+    <span class="summary-value">{{ getTotalRoleOccupational() }}%</span>
+  </div>
+
+  <div class="role-grid">
+    <div class="role-card">
+      <div class="role-header">
+        <h4 class="role-title">Nivel de Estudios</h4>
+        <span class="role-badge">{{ form.get('levelOfStudies')?.value || 0 }}%</span>
+      </div>
+      <div class="role-body">
+        <p class="role-description">
+          Afectación de la capacidad de reentrenamiento laboral según nivel educativo
+        </p>
+        <div class="score-options">
+          @for (i of [0, 1, 2, 3]; track i) {
+            <label class="score-option" [class.selected]="form.get('levelOfStudies')?.value === i">
+              <input 
+                type="radio" 
+                formControlName="levelOfStudies" 
+                [value]="i">
+              <span class="score-value">{{ i }}%</span>
+            </label>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <h4 class="role-title">Ocupación</h4>
+        <span class="role-badge">{{ form.get('occupation')?.value || 0 }}%</span>
+      </div>
+      <div class="role-body">
+        <p class="role-description">
+          Impacto en el desempeño de la ocupación habitual
+        </p>
+        <div class="score-options">
+          @for (i of [0, 1, 2, 3]; track i) {
+            <label class="score-option" [class.selected]="form.get('occupation')?.value === i">
+              <input 
+                type="radio" 
+                formControlName="occupation" 
+                [value]="i">
+              <span class="score-value">{{ i }}%</span>
+            </label>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <h4 class="role-title">Edad</h4>
+        <span class="role-badge">{{ form.get('age')?.value || 0 }}%</span>
+      </div>
+      <div class="role-body">
+        <p class="role-description">
+          Factor de edad para reinserción laboral
+        </p>
+        <div class="score-options">
+          @for (i of [0, 1, 2, 3]; track i) {
+            <label class="score-option" [class.selected]="form.get('age')?.value === i">
+              <input 
+                type="radio" 
+                formControlName="age" 
+                [value]="i">
+              <span class="score-value">{{ i }}%</span>
+            </label>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <h4 class="role-title">Integración Psíquica</h4>
+        <span class="role-badge">{{ form.get('psychicIntegration')?.value || 0 }}%</span>
+      </div>
+      <div class="role-body">
+        <p class="role-description">
+          Capacidad de integración psíquica en el ámbito laboral
+        </p>
+        <div class="score-options">
+          @for (i of [0, 1, 2, 3]; track i) {
+            <label class="score-option" [class.selected]="form.get('psychicIntegration')?.value === i">
+              <input 
+                type="radio" 
+                formControlName="psychicIntegration" 
+                [value]="i">
+              <span class="score-value">{{ i }}%</span>
+            </label>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <h4 class="role-title">Integración Social</h4>
+        <span class="role-badge">{{ form.get('socialIntegration')?.value || 0 }}%</span>
+      </div>
+      <div class="role-body">
+        <p class="role-description">
+          Capacidad de integración social y relaciones interpersonales
+        </p>
+        <div class="score-options">
+          @for (i of [0, 1, 2, 3]; track i) {
+            <label class="score-option" [class.selected]="form.get('socialIntegration')?.value === i">
+              <input 
+                type="radio" 
+                formControlName="socialIntegration" 
+                [value]="i">
+              <span class="score-value">{{ i }}%</span>
+            </label>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="comments" class="form-label">Observaciones</label>
+      <textarea 
+        id="comments" 
+        formControlName="comments"
+        class="form-control textarea"
+        rows="3"
+        placeholder="Observaciones adicionales sobre el rol ocupacional"></textarea>
+    </div>
+  </div>
+</form>

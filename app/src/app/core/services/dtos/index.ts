@@ -1,0 +1,11 @@
+export { IVitalSignsDto } from './vital-signs.dto';
+export { IApplicantDto } from './applicant.dto';
+export { IPatientDto } from './patient.dto';
+export { IAffiliationDataDto } from './affiliation-data.dto';
+export { IAnamnesisDto } from './anamnesis.dto';
+export { IPhysicalExamDto } from './physical-exam.dto';
+export { IDiagnosisDto } from './diagnosis.dto';
+export { IDeficiencyDto } from './deficiency.dto';
+export { IRoleOccupationalDto } from './role-occupational.dto';
+export { ISummaryDto } from './summary.dto';
+export { ICreateDictamenDto } from './create-dictamen.dto';

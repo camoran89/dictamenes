@@ -1,0 +1,95 @@
+<form [formGroup]="form" class="section-form">
+  <div class="section-header">
+    <h3 class="form-section-title">Diagnósticos CIE-10</h3>
+    <button type="button" class="btn-add" (click)="addDiagnosis()">
+      <span class="icon">+</span>
+      Agregar Diagnóstico
+    </button>
+  </div>
+
+  <div class="diagnoses-list" formArrayName="diagnoses">
+    @for (diagnosis of diagnosesArray.controls; track $index) {
+      <div class="diagnosis-card" [formGroupName]="$index">
+        <div class="diagnosis-header">
+          <span class="diagnosis-number">Diagnóstico {{ $index + 1 }}</span>
+          <div class="header-actions">
+            <label class="principal-toggle">
+              <input 
+                type="radio" 
+                name="principalDiagnosis"
+                [checked]="diagnosis.get('isPrincipal')?.value"
+                (change)="setPrincipal($index)">
+              <span>Principal</span>
+            </label>
+            @if (diagnosesArray.length > 1) {
+              <button 
+                type="button" 
+                class="btn-remove" 
+                (click)="removeDiagnosis($index)"
+                title="Eliminar diagnóstico">
+                ×
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="diagnosis-body">
+          <div class="form-row two-cols">
+            <div class="form-group">
+              <label class="form-label">Código CIE-10 *</label>
+              <input 
+                type="text" 
+                formControlName="cie10Code"
+                class="form-control"
+                placeholder="Ej: M54.5"
+                style="text-transform: uppercase">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Origen</label>
+              <select formControlName="originId" class="form-control">
+                <option value="">Seleccionar origen...</option>
+                @for (origin of origins(); track origin.code) {
+                  <option [value]="origin.code">{{ origin.name }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Descripción *</label>
+              <input 
+                type="text" 
+                formControlName="description"
+                class="form-control"
+                placeholder="Descripción del diagnóstico según CIE-10">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" style="max-width: 250px">
+              <label class="form-label">Fecha de Estructuración</label>
+              <input 
+                type="date" 
+                formControlName="structuredDate"
+                class="form-control">
+              <span class="form-hint">
+                Fecha en que se determinó la condición
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (diagnosesArray.length === 0) {
+    <div class="empty-state">
+      <p>No hay diagnósticos registrados.</p>
+      <button type="button" class="btn-add" (click)="addDiagnosis()">
+        Agregar primer diagnóstico
+      </button>
+    </div>
+  }
+</form>

@@ -1,0 +1,189 @@
+<form [formGroup]="form" class="section-form">
+  <h3 class="form-section-title">Signos Vitales</h3>
+
+  <div class="form-row three-cols">
+    <div class="form-group">
+      <label for="bloodPressure" class="form-label">Presión Arterial</label>
+      <input 
+        type="text" 
+        id="bloodPressure" 
+        formControlName="bloodPressure"
+        class="form-control"
+        placeholder="Ej: 120/80 mmHg">
+    </div>
+
+    <div class="form-group">
+      <label for="heartRate" class="form-label">Frecuencia Cardíaca</label>
+      <div class="input-with-unit">
+        <input 
+          type="number" 
+          id="heartRate" 
+          formControlName="heartRate"
+          class="form-control"
+          placeholder="Ej: 72">
+        <span class="unit">lpm</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="respiratoryRate" class="form-label">Frecuencia Respiratoria</label>
+      <div class="input-with-unit">
+        <input 
+          type="number" 
+          id="respiratoryRate" 
+          formControlName="respiratoryRate"
+          class="form-control"
+          placeholder="Ej: 16">
+        <span class="unit">rpm</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row three-cols">
+    <div class="form-group">
+      <label for="temperature" class="form-label">Temperatura</label>
+      <div class="input-with-unit">
+        <input 
+          type="number" 
+          id="temperature" 
+          formControlName="temperature"
+          class="form-control"
+          step="0.1"
+          placeholder="Ej: 36.5">
+        <span class="unit">°C</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="weight" class="form-label">Peso</label>
+      <div class="input-with-unit">
+        <input 
+          type="number" 
+          id="weight" 
+          formControlName="weight"
+          class="form-control"
+          step="0.1"
+          placeholder="Ej: 70">
+        <span class="unit">kg</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="height" class="form-label">Talla</label>
+      <div class="input-with-unit">
+        <input 
+          type="number" 
+          id="height" 
+          formControlName="height"
+          class="form-control"
+          placeholder="Ej: 170">
+        <span class="unit">cm</span>
+      </div>
+      @if (calculateBMI()) {
+        <span class="form-hint bmi">IMC: <strong>{{ calculateBMI() }}</strong> kg/m²</span>
+      }
+    </div>
+  </div>
+
+  <h3 class="form-section-title">Examen por Sistemas</h3>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="generalAppearance" class="form-label">Aspecto General</label>
+      <textarea 
+        id="generalAppearance" 
+        formControlName="generalAppearance"
+        class="form-control textarea"
+        rows="2"
+        placeholder="Estado general, facies, actitud, estado nutricional"></textarea>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="headAndNeck" class="form-label">Cabeza y Cuello</label>
+      <textarea 
+        id="headAndNeck" 
+        formControlName="headAndNeck"
+        class="form-control textarea"
+        rows="2"
+        placeholder="Cráneo, ojos, oídos, nariz, boca, cuello"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="chest" class="form-label">Tórax</label>
+      <textarea 
+        id="chest" 
+        formControlName="chest"
+        class="form-control textarea"
+        rows="2"
+        placeholder="Inspección, palpación, percusión, auscultación"></textarea>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="cardiovascular" class="form-label">Cardiovascular</label>
+      <textarea 
+        id="cardiovascular" 
+        formControlName="cardiovascular"
+        class="form-control textarea"
+        rows="2"
+        placeholder="Ruidos cardíacos, soplos, pulsos periféricos"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="abdomen" class="form-label">Abdomen</label>
+      <textarea 
+        id="abdomen" 
+        formControlName="abdomen"
+        class="form-control textarea"
+        rows="2"
+        placeholder="Inspección, palpación, percusión, auscultación"></textarea>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="extremities" class="form-label">Extremidades</label>
+      <textarea 
+        id="extremities" 
+        formControlName="extremities"
+        class="form-control textarea"
+        rows="2"
+        placeholder="Simetría, movilidad, edema, pulsos"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="neurological" class="form-label">Neurológico</label>
+      <textarea 
+        id="neurological" 
+        formControlName="neurological"
+        class="form-control textarea"
+        rows="2"
+        placeholder="Estado mental, pares craneales, motricidad, sensibilidad"></textarea>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="skin" class="form-label">Piel y Anexos</label>
+      <textarea 
+        id="skin" 
+        formControlName="skin"
+        class="form-control textarea"
+        rows="2"
+        placeholder="Color, temperatura, lesiones, cicatrices"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="musculoskeletal" class="form-label">Osteomuscular</label>
+      <textarea 
+        id="musculoskeletal" 
+        formControlName="musculoskeletal"
+        class="form-control textarea"
+        rows="2"
+        placeholder="Columna, articulaciones, fuerza muscular, marcha"></textarea>
+    </div>
+  </div>
+</form>

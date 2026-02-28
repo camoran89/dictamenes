@@ -1,0 +1,15 @@
+export { IdentityDocumentSchema, IdentityDocumentSchemaDefinition } from './identity-document.schema';
+export { AddressSchema, AddressSchemaDefinition } from './address.schema';
+export { ReceiverDataSchema, ReceiverDataSchemaDefinition } from './receiver-data.schema';
+export { PatientDataSchema, PatientDataSchemaDefinition } from './patient-data.schema';
+export { AffiliationDataSchema, AffiliationDataSchemaDefinition } from './affiliation-data.schema';
+export { PathologySchema, PathologySchemaDefinition } from './pathology.schema';
+export { SpecialistConceptSchema, SpecialistConceptSchemaDefinition } from './specialist-concept.schema';
+export { ParaclinicalResultSchema, ParaclinicalResultSchemaDefinition } from './paraclinical-result.schema';
+export { DeficiencySchema, DeficiencySchemaDefinition } from './deficiency.schema';
+export { AdultOccupationalRoleSchema, AdultOccupationalRoleSchemaDefinition } from './adult-occupational-role.schema';
+export { ChildOccupationalRoleSchema, ChildOccupationalRoleSchemaDefinition } from './child-occupational-role.schema';
+export { ElderlyOccupationalRoleSchema, ElderlyOccupationalRoleSchemaDefinition } from './elderly-occupational-role.schema';
+export { OtherOccupationalAreaValueSchema, OtherOccupationalAreaValueSchemaDefinition } from './other-occupational-area-value.schema';
+export { DictamenResultsSchema, DictamenResultsSchemaDefinition } from './dictamen-results.schema';
+export { SignatureSchema, SignatureSchemaDefinition } from './signature.schema';

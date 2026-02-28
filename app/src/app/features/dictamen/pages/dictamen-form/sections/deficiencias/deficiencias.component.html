@@ -1,0 +1,113 @@
+<form [formGroup]="form" class="section-form">
+  <div class="section-header">
+    <div>
+      <h3 class="form-section-title">Deficiencias</h3>
+      <p class="section-subtitle">Según capítulos del Decreto 1507 de 2014</p>
+    </div>
+    <button type="button" class="btn-add" (click)="addDeficiency()">
+      <span class="icon">+</span>
+      Agregar Deficiencia
+    </button>
+  </div>
+
+  <div class="summary-card">
+    <span class="summary-label">Total Deficiencias:</span>
+    <span class="summary-value">{{ getTotalDeficiency() }}%</span>
+  </div>
+
+  <div class="deficiencies-list" formArrayName="deficiencies">
+    @for (deficiency of deficienciesArray.controls; track $index) {
+      <div class="deficiency-card" [formGroupName]="$index">
+        <div class="deficiency-header">
+          <span class="deficiency-number">Deficiencia {{ $index + 1 }}</span>
+          <div class="header-actions">
+            <div class="percentage-badge">
+              {{ deficiency.get('deficiencyPercentage')?.value || 0 }}%
+            </div>
+            @if (deficienciesArray.length > 1) {
+              <button 
+                type="button" 
+                class="btn-remove" 
+                (click)="removeDeficiency($index)"
+                title="Eliminar deficiencia">
+                ×
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="deficiency-body">
+          <div class="form-row two-cols">
+            <div class="form-group">
+              <label class="form-label">Capítulo *</label>
+              <select 
+                formControlName="chapterId" 
+                class="form-control"
+                (change)="onChapterChange($index, deficiency.get('chapterId')?.value)">
+                <option value="">Seleccionar capítulo...</option>
+                @for (chapter of chapters(); track chapter.code) {
+                  <option [value]="chapter.code">{{ chapter.name }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Grado de Severidad</label>
+              <select formControlName="classId" class="form-control">
+                <option value="">Seleccionar grado...</option>
+                @for (grade of severityGrades(); track grade.code) {
+                  <option [value]="grade.code">{{ grade.name }} ({{ grade.minPercentage }}-{{ grade.maxPercentage }}%)</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group percentage-group">
+              <label class="form-label">Porcentaje de Deficiencia *</label>
+              <div class="percentage-input">
+                <input 
+                  type="range" 
+                  formControlName="deficiencyPercentage"
+                  min="0"
+                  max="100"
+                  class="range-slider">
+                <div class="input-with-unit">
+                  <input 
+                    type="number" 
+                    formControlName="deficiencyPercentage"
+                    class="form-control percentage-number"
+                    min="0"
+                    max="100">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Hallazgos Clínicos</label>
+              <textarea 
+                formControlName="clinicalFindings"
+                class="form-control textarea"
+                rows="2"
+                placeholder="Describa los hallazgos clínicos relacionados"></textarea>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Justificación</label>
+              <textarea 
+                formControlName="justification"
+                class="form-control textarea"
+                rows="2"
+                placeholder="Justifique el porcentaje asignado según el baremo"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</form>
